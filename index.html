@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Portfolio | Student Python Projects</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero glass">
+            <div class="profile-container" onclick="document.getElementById('image-upload').click()">
+                <img src="profile.png" alt="Profile" id="profile-img" class="profile-img">
+                <input type="file" id="image-upload" hidden accept="image/*">
+                <div class="image-overlay">Change Photo</div>
+            </div>
+            <h1 id="user-name" class="editable-field" contenteditable="true">[YOUR NAME]</h1>
+            <p id="user-grade" class="editable-field" contenteditable="true">[YOUR GRADE]</p>
+        </section>
+
+        <!-- Exercises Section -->
+        <h2 class="section-title">Coding Exercises</h2>
+        <div class="projects-grid">
+            <!-- Fibonacci Card -->
+            <div class="project-card glass" onclick="showSimulation('fibonacci')">
+                <h3 style="color: var(--accent-cyan);">Fibonacci Generator</h3>
+                <p style="color: var(--text-secondary); margin: 10px 0;">Generate N terms of the Fibonacci sequence with
+                    this interactive simulation.</p>
+                <div class="card-footer" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <span
+                        style="font-size: 0.8rem; background: rgba(0,242,255,0.1); padding: 4px 8px; border-radius: 4px;">Python</span>
+                    <span
+                        style="font-size: 0.8rem; background: rgba(79,70,229,0.1); padding: 4px 8px; border-radius: 4px;">Simulation</span>
+                </div>
+            </div>
+
+            <!-- Placeholder Cards -->
+            <div class="project-card glass">
+                <h3 style="color: var(--accent-cyan); opacity: 0.5;">Future Project
+                </h3>
+                <p style="color: var(--text-secondary); margin: 10px 0; opacity: 0.5;">Stay tuned for more Python
+                    exercises coming soon.</p>
+            </div>
+        </div>
+
+        <!-- Fibonacci Simulation Detail (Hidden by default or shown below) -->
+        <div id="fibonacci-detail" class="glass" style="margin-top: 4rem; padding: 2rem;">
+            <h2 style="margin-bottom: 2rem; color: var(--accent-cyan);">Fibonacci
+                Sequence Simulation</h2>
+            <div class="fibonacci-container">
+                <div class="simulation-panel">
+                    <p style="margin-bottom: 1rem; color: var(--text-secondary);">Enter the number of terms (n) to
+                        generate:</p>
+                    <div class="input-group">
+                        <input type="number" id="fib-input" placeholder="e.g. 5" min="1" value="5">
+                        <button onclick="generateFibonacci()">Generate</button>
+                    </div>
+                    <div id="fib-output" class="fib-output">Sequence: 0, 1, 1, 2, 3</div>
+                </div>
+                <div class="code-panel">
+                    <p style="color: var(--text-secondary); margin-bottom: 10px; font-size: 0.8rem;">Python Source Code
+                        (main.py):</p>
+                    <pre><code>def print_n_fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        print(a, end=" ")
+        a, b = b, a + b</code></pre>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 4rem 0; color: var(--text-secondary); font-size: 0.9rem;">
+        <p>&copy; 2024 Modern Portfolio. Built with Python & JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
